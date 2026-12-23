@@ -1,1 +1,434 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Документы приложений</title><style>body{margin:0;font:16px/1.6 system-ui,Arial,sans-serif;background:#faf6ef;color:#203c66}main{max-width:680px;margin:9vh auto;padding:32px;background:#fff;border-radius:20px;box-shadow:0 10px 24px #223a5c14}a{color:#27569a}h1{font-size:27px}</style></head><body><main><h1>Политики конфиденциальности</h1><p>Здесь размещаются документы приложений разработчика.</p><p><a href="anglishka.html">Англишка — политика конфиденциальности</a></p></main></body></html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+<!-- Название сайта -->
+<title>Голос между строк — книга ответов на твои вопросы</title>
+
+<!-- Описание для поисковых систем -->
+<meta
+    name="description"
+    content="Задай вопрос и получи случайное послание. Открой мир загадочных фраз, неожиданных смыслов и мистической атмосферы онлайн."
+>
+
+<!-- Язык и отображение -->
+<meta name="theme-color" content="#041812">
+
+<!-- Информация для социальных сетей -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Голос между строк">
+<meta
+    property="og:title"
+    content="Голос между строк — книга ответов"
+>
+<meta
+    property="og:description"
+    content="Задай вопрос. Доверься случаю. Услышь ответ между строк."
+>
+
+
+    <!-- Бесплатные шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Literata:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Коллекция ответов и логика сайта -->
+    <script src="answers.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="particles.js" defer></script>
+    
+<!-- Иконка сайта «Голос между строк» -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<!-- Запасная иконка для браузеров -->
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+<!-- Иконка для Apple -->
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="#home" class="logo">
+                ГОЛОС
+                <span>МЕЖДУ СТРОК</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="#home">Главная</a>
+                <a href="#questionForm">Услышать ответ</a>
+                <a href="#book">Книга</a>
+                <a href="#about">О проекте</a>
+            </nav>
+
+            <a href="#book" class="header-button">
+                Заказать книгу
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero" id="home">
+
+            <div class="hero-art hero-art-left"></div>
+            <div class="hero-art hero-art-right"></div>
+            <!-- Мистическое золотое свечение -->
+<div class="magic-glow" aria-hidden="true"></div>
+
+            <div class="container hero-content">
+
+               
+<div class="hero-ornament" aria-hidden="true">
+    <img
+        src="assets/mystic-eye.png"
+        alt=""
+        class="mystic-eye-image"
+    >
+</div>
+
+
+                <h1>
+                    У каждого вопроса
+                    <span>есть свой голос</span>
+                </h1>
+
+                <p class="hero-description">
+                    Задай вопрос. Доверься случаю.
+                    <br>
+                    Услышь ответ между строк.
+                </p>
+
+                <!-- ФОРМА ВОПРОСА -->
+                <form id="questionForm" class="question-form">
+
+                    <label for="questionInput">
+                        Твой вопрос
+                    </label>
+
+                    <input
+                        type="text"
+                        id="questionInput"
+                        placeholder="Напиши свой вопрос..."
+                        maxlength="250"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="answerButton">
+                        ✦ Услышать ответ ✦
+                    </button>
+
+                </form>
+
+                <p class="hero-note">
+    Сформулируй свой вопрос — и позволь случаю ответить.
+</p>
+
+                <div class="moon-phases">
+                    ☾ ◐ ● ◑ ☽
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- БЛОК ОТВЕТА -->
+        
+<!-- МИСТИЧЕСКАЯ КАРТОЧКА ОТВЕТА -->
+
+<!-- ВСПЛЫВАЮЩЕЕ ОКНО С ОТВЕТОМ -->
+<dialog class="oracle-dialog" id="answerDialog"
+        aria-labelledby="answerDialogTitle">
+
+    <div class="answer-card">
+
+        <!-- Закрытие окна -->
+        <button class="dialog-close"
+                id="closeAnswerButton"
+                type="button"
+                aria-label="Закрыть окно">
+            ×
+        </button>
+
+        <!-- Угловые украшения -->
+        <span class="oracle-corner corner-tl" aria-hidden="true">✦</span>
+        <span class="oracle-corner corner-tr" aria-hidden="true">✦</span>
+        <span class="oracle-corner corner-bl" aria-hidden="true">✦</span>
+        <span class="oracle-corner corner-br" aria-hidden="true">✦</span>
+
+        <div class="answer-inner">
+
+            <div class="oracle-divider" aria-hidden="true">
+                <span></span>
+                <b>✧</b>
+                <span></span>
+            </div>
+
+            <p class="answer-label">ПОСЛАНИЕ ДЛЯ ТЕБЯ</p>
+
+            <h2 id="answerDialogTitle">Твой ответ</h2>
+
+            <div class="answer-symbol" aria-hidden="true">
+                ☽ ✦ ☾
+            </div>
+
+            <!-- Случайная фраза появится здесь -->
+            <p id="answerText" aria-live="polite"></p>
+
+            <div class="answer-divider" aria-hidden="true">
+                ✦
+            </div>
+
+            <div class="answer-actions">
+
+                <button id="newAnswerButton"
+                        class="answer-mini-button"
+                        type="button">
+                    ↻ Другой ответ
+                </button>
+
+                <button id="copyAnswerButton"
+                        class="answer-mini-button"
+                        type="button">
+                    ⧉ Скопировать
+                </button>
+
+            </div>
+
+            <div class="oracle-divider bottom" aria-hidden="true">
+                <span></span>
+                <b>✧</b>
+                <span></span>
+            </div>
+
+        </div>
+    </div>
+
+</dialog>
+
+
+
+
+        <!-- КАК ЭТО РАБОТАЕТ -->
+        <section class="how-section">
+
+            <div class="container">
+
+                <h2>Как услышать ответ</h2>
+
+                <div class="steps">
+
+                    <div class="step">
+                        <span>✧</span>
+                        <h3>Задай вопрос</h3>
+                        <p>
+                            Произнеси его мысленно или напиши
+                            в предназначенном для этого поле.
+                        </p>
+                    </div>
+
+                    <div class="step">
+                        <span>☾</span>
+                        <h3>Доверься случаю</h3>
+                        <p>
+                            Нажми кнопку и позволь случайности
+                            выбрать одну из фраз.
+                        </p>
+                    </div>
+
+                    <div class="step">
+                        <span>✦</span>
+                        <h3>Услышь ответ</h3>
+                        <p>
+                            Прочитай полученное послание.
+                            Возможно, оно откроет новый взгляд.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ПЕЧАТНАЯ КНИГА -->
+        <section class="book-section" id="book">
+
+            <div class="container book-content">
+
+                <div class="book-image">
+                    <img
+                        src="assets/book-cover.webp"
+                        alt="Обложка книги Голос между строк"
+                    >
+                </div>
+
+                <div class="book-information">
+
+                    <p class="section-caption">
+                        Печатное издание
+                    </p>
+
+                    <h2>Голос<br>между строк</h2>
+
+                    <p class="book-subtitle">
+                        Ответы, которые приходят в тишине
+                    </p>
+
+                    <p class="book-description">
+                        Открой книгу на случайной странице, задай вопрос
+    и позволь словам открыть новый смысл.
+                    </p>
+
+                    <div class="book-features">
+                        <span>Твёрдый переплёт</span>
+                        <span>Мистическое оформление</span>
+                        <span>Необычный подарок</span>
+                    </div>
+
+                    <button id="orderBookButton" class="order-button">
+                        Заказать печатную книгу
+                    </button>
+
+                    <p class="book-status">
+                        Издание готовится к выпуску.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- РЕКЛАМНЫЙ БЛОК: ПОКА СКРЫТ -->
+        <section class="advertising-section" id="advertising" hidden>
+            <div class="container">
+                <div class="advertising-placeholder">
+                    Место для партнёрского размещения
+                </div>
+            </div>
+        </section>
+
+
+        <!-- О ПРОЕКТЕ -->
+        <section class="about-section" id="about">
+
+            <div class="container">
+
+                <div class="about-symbol">
+                    ☽ ✦ ☾
+                </div>
+
+                <h2>Между вопросом и ответом</h2>
+
+                <p>
+                    Есть мгновение тишины, в котором
+                    привычные мысли обретают новый смысл.
+                </p>
+
+                <p>
+                    «Голос между строк» — пространство
+                    случайных ответов, размышлений
+                    и неожиданных совпадений.
+                </p>
+
+                
+<p class="disclaimer">
+    Ответы на сайте носят развлекательный и символический характер, не являются предсказаниями и не заменяют профессиональные рекомендации. Не используйте их как единственное основание для принятия важных жизненных решений.
+</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ САЙТА -->
+     
+<section class="contact-section" id="contacts">
+    <div class="container contact-content">
+
+        <div class="contact-ornament" aria-hidden="true">
+            ✦ ─────── ◇ ─────── ✦
+        </div>
+
+        <p class="contact-label">
+            СВЯЗЬ С АВТОРОМ
+        </p>
+
+        <h2>
+            У каждого письма<br>
+            есть свой адресат
+        </h2>
+
+        <p class="contact-description">
+            Вопросы о книге, предложения о сотрудничестве
+            или просто несколько слов — напишите нам.
+            Мы будем рады вашему письму.
+        </p>
+
+        <a
+            href="mailto:supp365ort@mail.ru"
+            class="contact-button"
+        >
+            ✧ Написать письмо ✧
+        </a>
+
+        <div class="contact-ornament contact-bottom"
+             aria-hidden="true">
+            ✦ ─────── ◇ ─────── ✦
+        </div>
+
+    </div>
+</section>
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p class="footer-quote">
+                Иногда ответ уже есть внутри нас.
+                Нужно лишь услышать его между строк.
+            </p>
+
+            <div class="footer-bottom">
+                <span>© Голос между строк</span>
+                <a href="privacy.html">Политика конфиденциальности</a>
+                <a href="#home">Вернуться к началу ↑</a>
+                 <span class="age-rating"
+          aria-label="Возрастная категория 12 плюс">
+        12+
+    </span>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
